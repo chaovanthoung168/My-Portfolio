@@ -2,71 +2,77 @@ import Link from "next/link";
 import Navigation from "@/components/navigation";
 import Footer from "@/components/footer";
 
+const education = [
+  {
+    degree: "Bachelor of Science in Computer Science",
+    school: "Royal University of Phnom Penh",
+    year: "2023 - 2026",
+  },
+  {
+    degree: "Full-Stack Web Development & Spring Microservices",
+    school:
+      "Institute of Science and Technology Advanced Development (ISTAD)",
+    year: "2025 - 2026",
+  },
+];
+
 export default function AboutPage() {
-  const experience = [
-    {
-      title: "Senior Full-Stack Engineer",
-      company: "Tech Startup",
-      period: "2022 - Present",
-      description:
-        "Leading development of core platform features, mentoring junior developers, and architecting scalable solutions.",
-      responsibilities: [
-        "Architected and implemented microservices architecture handling 100k+ daily requests",
-        "Mentored 5+ junior developers and conducted code reviews",
-        "Reduced database query time by 60% through optimization",
-        "Led migration from monolith to microservices",
-      ],
-    },
-  ];
-
-  const education = [
-    {
-      degree: "Bachelor of Science in Computer Science",
-      school: "Royal University of Phnom Penh",
-      year: "2023 - 2026",
-    },
-    {
-      degree: "Full-Stack Web Development & Spring Microservices",
-      school:
-        "Institute of Science and Technology Advanced Development (ISTAD)",
-      year: "2025 - 2026",
-    },
-  ];
-
   return (
     <main className="min-h-screen bg-background text-foreground">
       <Navigation />
 
-      <section className="py-12 px-6">
-        <div className="max-w-4xl mx-auto">
+      <section className="px-6 pb-24 pt-32 sm:pt-36">
+        <div className="mx-auto max-w-4xl">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-primary hover:gap-3 transition-all mb-8"
+            className="group inline-flex items-center gap-2 font-mono text-xs text-muted-foreground transition-colors duration-150 hover:text-foreground"
           >
-            <span>←</span>
-            Back to Home
+            <svg
+              aria-hidden="true"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="transition-transform duration-150 group-hover:-translate-x-0.5"
+            >
+              <path d="M19 12H5M11 6l-6 6 6 6" />
+            </svg>
+            Back to home
           </Link>
 
-          <div className="mb-16">
-            <h1 className="text-5xl font-bold mb-6">About Me</h1>
-            <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl">
-              My name is Chao Vanthoung. I am a Computer Science graduate with a
-              strong passion for web development and software engineering. I
+          <header className="mt-10">
+            <p className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rotate-45 bg-accent"
+              />
+              About
+            </p>
+            <h1 className="mt-4 text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">
+              About Me
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+              My name is Chao Vanthoung. I am a Computer Science graduate with
+              a strong passion for web development and software engineering. I
               enjoy building modern, scalable, and user-friendly applications
               while continuously improving my technical skills.
             </p>
-          </div>
+          </header>
 
-          {/* Bio */}
-          <div className="mb-16">
-            <h2 className="text-3xl font-bold mb-6">My Journey</h2>
-            <div className="space-y-4 text-muted-foreground leading-relaxed">
+          {/* Journey */}
+          <div className="mt-16 grid gap-6 border-t border-border/70 pt-12 lg:grid-cols-[200px_1fr] lg:gap-16">
+            <h2 className="text-xl font-bold tracking-tight">My journey</h2>
+            <div className="space-y-5 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
               <p>
-                I graduated from the Department of Computer Science at the Royal
-                University of Phnom Penh. In addition, I successfully completed
-                my studies at ISTAD, where I gained practical, hands-on
-                experience in modern web development and real-world software
-                projects.
+                I graduated from the Department of Computer Science at the
+                Royal University of Phnom Penh. In addition, I successfully
+                completed my studies at ISTAD, where I gained practical,
+                hands-on experience in modern web development and real-world
+                software projects.
               </p>
               <p>
                 Throughout my academic journey, I worked on various projects
@@ -76,8 +82,8 @@ export default function AboutPage() {
               </p>
               <p>
                 My goal is to grow as a professional full-stack developer,
-                create scalable systems, and contribute to impactful technology
-                solutions.
+                create scalable systems, and contribute to impactful
+                technology solutions.
               </p>
               <p>
                 Outside of coding, I continue learning new technologies,
@@ -87,66 +93,48 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Experience */}
-          {/* <div className="mb-16">
-            <h2 className="text-3xl font-bold mb-8">Experience</h2>
-            <div className="space-y-8">
-              {experience.map((exp, idx) => (
-                <div key={idx} className="border-l-2 border-primary pl-6">
-                  <h3 className="text-2xl font-bold">{exp.title}</h3>
-                  <p className="text-primary text-lg mb-1">{exp.company}</p>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    {exp.period}
-                  </p>
-                  <p className="text-muted-foreground mb-4">
-                    {exp.description}
-                  </p>
-                  <ul className="space-y-2">
-                    {exp.responsibilities.map((resp, respIdx) => (
-                      <li
-                        key={respIdx}
-                        className="text-muted-foreground flex gap-3"
-                      >
-                        <span className="text-accent flex-shrink-0">•</span>
-                        <span>{resp}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div> */}
-
           {/* Education */}
-          <div className="mb-16">
-            <h2 className="text-3xl font-bold mb-8">Education</h2>
-            <div className="space-y-6">
-              {education.map((edu, idx) => (
-                <div key={idx} className="border-l-2 border-accent pl-6">
-                  <h3 className="text-2xl font-bold">{edu.degree}</h3>
-                  <p className="text-accent text-lg mb-1">{edu.school}</p>
-                  <p className="text-sm text-muted-foreground mb-2">
-                    {edu.year}
+          <div className="mt-16 grid gap-6 border-t border-border/70 pt-12 lg:grid-cols-[200px_1fr] lg:gap-16">
+            <h2 className="text-xl font-bold tracking-tight">Education</h2>
+            <ul className="space-y-4">
+              {education.map((edu) => (
+                <li
+                  key={edu.degree}
+                  className="rounded-2xl border border-border/80 bg-card p-6"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                    <h3 className="text-lg font-bold tracking-tight">
+                      {edu.degree}
+                    </h3>
+                    <span className="font-mono text-xs text-muted-foreground">
+                      {edu.year}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm font-medium text-accent">
+                    {edu.school}
                   </p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
-          {/* Skills */}
-
           {/* CTA */}
-          <div className="bg-card rounded-lg p-8 border border-border text-center">
-            <h2 className="text-2xl font-bold mb-4">Let's Work Together</h2>
-            <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
-              I'm always open to new opportunities and collaborations. Feel free
-              to reach out if you'd like to discuss a project or just say hello.
-            </p>
+          <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-2xl border border-border/80 bg-card p-8 sm:flex-row sm:items-center">
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight">
+                Let&apos;s work together
+              </h2>
+              <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
+                I&apos;m always open to new opportunities and collaborations.
+                Feel free to reach out if you&apos;d like to discuss a project
+                or just say hello.
+              </p>
+            </div>
             <Link
               href="/#contact"
-              className="inline-block px-8 py-3 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity font-medium"
+              className="inline-flex h-11 shrink-0 items-center justify-center rounded-xl bg-accent px-6 text-sm font-semibold text-accent-foreground transition-colors duration-150 hover:bg-accent/90"
             >
-              Get In Touch
+              Get in touch
             </Link>
           </div>
         </div>

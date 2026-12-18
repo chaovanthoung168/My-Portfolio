@@ -5,18 +5,23 @@ import Hero from "@/components/hero";
 import Navigation from "@/components/navigation";
 import Projects from "@/components/projects";
 import Skills from "@/components/skills";
-import Image from "next/image";
 
-export default function Home() {
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ v?: string }>;
+}) {
+  const { v } = await searchParams;
+
   return (
     <>
       <Navigation />
-      <Hero />
+      <Hero background={v === "1" ? "orbit" : "type"} />
       <About />
-      <Skills/>
-      <Projects/>
-      <Contect/>
-      <Footer/>
+      <Skills />
+      <Projects />
+      <Contect />
+      <Footer />
     </>
   );
 }

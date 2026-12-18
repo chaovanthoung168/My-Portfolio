@@ -4,54 +4,67 @@
 
 /* =========================
    LIGHT MODE (default)
+   Cool ink-paper neutrals
 ========================= */
 :root {
-  --accent: oklch(0.58 0.18 45.5);
-  --background: oklch(0.98 0 0);
-  --foreground: oklch(0.15 0 0);
+  --background: #f3f5fa;
+  --foreground: #0b1020;
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.15 0 0);
+  --card: #ffffff;
+  --card-foreground: #0b1020;
 
-  --primary: oklch(0.5 0.16 271.5);
-  --primary-foreground: oklch(1 0 0);
+  --primary: #4338ca;
+  --primary-foreground: #ffffff;
 
-  --muted: oklch(0.85 0 0);
-  --muted-foreground: oklch(0.45 0 0);
+  --accent: #c2410c;
+  --accent-foreground: #fff7ed;
 
-  --border: oklch(0.9 0 0);
+  --muted: #e8edf6;
+  --muted-foreground: #4d5a73;
+
+  --border: #d9e0ec;
   --radius: 0.625rem;
 }
 
 /* =========================
    DARK MODE
+   Deep space graphite
 ========================= */
 .dark {
-  --background: oklch(0.08 0 0);
-  --foreground: oklch(0.95 0 0);
+  --background: #080b13;
+  --foreground: #eef2fb;
 
-  --card: oklch(0.12 0 0);
-  --card-foreground: oklch(0.95 0 0);
+  --card: #0f1421;
+  --card-foreground: #eef2fb;
 
-  --primary: oklch(0.5 0.16 271.5);
-  --primary-foreground: oklch(0.95 0 0);
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
 
-  --muted: oklch(0.3 0 0);
-  --muted-foreground: oklch(0.7 0 0);
+  --accent: #fb923c;
+  --accent-foreground: #1a0d03;
 
-  --border: oklch(0.2 0 0);
+  --muted: #151b2b;
+  --muted-foreground: #98a4bc;
+
+  --border: #1f283c;
 }
 
 /* =========================
    Map variables to Tailwind
 ========================= */
 @theme inline {
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
@@ -60,27 +73,201 @@
 /* =========================
    Base
 ========================= */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   transition:
-    background 0.3s ease,
-    color 0.3s ease;
+    background-color 0.25s ease,
+    color 0.25s ease;
+  text-rendering: optimizeLegibility;
 }
 
-@keyframes float {
-  0% {
-    transform: translateY(0px);
+section[id] {
+  scroll-margin-top: 6.5rem;
+}
+
+::selection {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* =========================
+   Hero orbital wireframe backdrop
+   Follows the active theme (light / dark)
+========================= */
+.orbit-backdrop {
+  background:
+    radial-gradient(
+      ellipse 46% 46% at 50% 47%,
+      #ffffff 0%,
+      rgba(255, 255, 255, 0) 72%
+    ),
+    radial-gradient(
+      ellipse 72% 52% at 50% 112%,
+      rgba(203, 209, 220, 0.5),
+      transparent 70%
+    ),
+    linear-gradient(180deg, #f8f9fb 0%, var(--background) 100%);
+}
+
+.dark .orbit-backdrop {
+  background:
+    radial-gradient(
+      ellipse 46% 46% at 50% 47%,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(255, 255, 255, 0) 70%
+    ),
+    radial-gradient(
+      ellipse 72% 52% at 50% 112%,
+      rgba(96, 118, 168, 0.16),
+      transparent 70%
+    ),
+    linear-gradient(180deg, #0a0e19 0%, var(--background) 100%);
+}
+
+.orbit-spotlight {
+  background: radial-gradient(
+    ellipse 46% 42% at 50% 47%,
+    #f8f9fb 0%,
+    rgba(248, 249, 251, 0.86) 42%,
+    transparent 78%
+  );
+}
+
+.dark .orbit-spotlight {
+  background: radial-gradient(
+    ellipse 46% 42% at 50% 47%,
+    #090d17 0%,
+    rgba(9, 13, 23, 0.86) 42%,
+    transparent 78%
+  );
+}
+
+@media (max-width: 1023px) {
+  .orbit-spotlight {
+    background: radial-gradient(
+      ellipse 74% 38% at 50% 46%,
+      #f8f9fb 0%,
+      rgba(248, 249, 251, 0.9) 46%,
+      transparent 82%
+    );
   }
-  50% {
-    transform: translateY(-8px);
-  }
-  100% {
-    transform: translateY(0px);
+
+  .dark .orbit-spotlight {
+    background: radial-gradient(
+      ellipse 74% 38% at 50% 46%,
+      #090d17 0%,
+      rgba(9, 13, 23, 0.9) 46%,
+      transparent 82%
+    );
   }
 }
 
-.animate-float {
-  animation: float 3s ease-in-out infinite;
+/* =========================
+   Hero kinetic type backdrop (light / dark)
+========================= */
+.type-backdrop {
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 0%, #ffffff 0%, transparent 70%),
+    linear-gradient(180deg, #f8f9fb 0%, var(--background) 100%);
+}
+
+.dark .type-backdrop {
+  background:
+    radial-gradient(
+      ellipse 60% 45% at 50% 0%,
+      rgba(255, 255, 255, 0.04) 0%,
+      transparent 70%
+    ),
+    linear-gradient(180deg, #0a0e19 0%, var(--background) 100%);
+}
+
+.type-filled {
+  color: color-mix(in oklch, var(--foreground) 6%, transparent);
+}
+
+.type-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px
+    color-mix(in oklch, var(--foreground) 15%, transparent);
+}
+
+.type-spotlight {
+  background: radial-gradient(
+    ellipse 50% 46% at 50% 47%,
+    #f7f8fa 0%,
+    rgba(247, 248, 250, 0.9) 46%,
+    transparent 80%
+  );
+}
+
+.dark .type-spotlight {
+  background: radial-gradient(
+    ellipse 50% 46% at 50% 47%,
+    #090d17 0%,
+    rgba(9, 13, 23, 0.9) 46%,
+    transparent 80%
+  );
+}
+
+@keyframes type-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.type-row {
+  animation: type-scroll var(--type-duration, 80s) linear infinite;
+  will-change: transform;
+}
+
+@media (max-width: 1023px) {
+  .type-spotlight {
+    background: radial-gradient(
+      ellipse 80% 42% at 50% 46%,
+      #f7f8fa 0%,
+      rgba(247, 248, 250, 0.92) 48%,
+      transparent 82%
+    );
+  }
+
+  .dark .type-spotlight {
+    background: radial-gradient(
+      ellipse 80% 42% at 50% 46%,
+      #090d17 0%,
+      rgba(9, 13, 23, 0.92) 48%,
+      transparent 82%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .type-row {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
